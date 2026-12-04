@@ -849,7 +849,7 @@
 
         // Scroll hint: visible at the start, hidden mid-message, and back on the final step pointing on to the photos
         var atEnd = step === STEPS - 1;
-        hint.classList.toggle('is-hidden', !(progress <= 0.01 || atEnd));
+        hint.classList.toggle('is-hidden', !(progress <= 0.01) || atEnd);
         hintLabel.textContent = atEnd ? 'Our memories' : 'Scroll';
 
         if (step === current) return;
