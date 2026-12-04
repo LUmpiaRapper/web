@@ -158,6 +158,31 @@
       letter-spacing: 0
     }
 
+    .bottom-hint {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--accent);
+      font: 700 .68rem/1.2 Arial, sans-serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      margin-top: 10px;
+      opacity: 0;
+      transition: opacity .4s ease;
+      pointer-events: none
+    }
+
+    .bottom-hint.is-visible {
+      opacity: .85
+    }
+
+    .bottom-hint .arrow {
+      font-size: 1.1rem;
+      letter-spacing: 0
+    }
+
     @media(prefers-reduced-motion:no-preference) {
       .scroll-hint .arrow {
         animation: bounce 1.4s ease-in-out infinite
@@ -209,6 +234,10 @@
         opacity: 1;
         transform: none;
         transition: none
+      }
+
+      .bottom-hint {
+        opacity: 1
       }
 
       .scroll-hint {
@@ -623,6 +652,10 @@
             <span>Scroll</span>
             <span class="arrow">↓</span>
           </div>
+          <div class="bottom-hint" id="bottomHint" aria-hidden="true">
+            <span>More below</span>
+            <span class="arrow">↓</span>
+          </div>
         </section>
       </div>
     </div>
@@ -671,6 +704,7 @@
       var signoff = document.getElementById('signoff');
       var hint = document.getElementById('scrollHint');
       var hintLabel = hint.querySelector('span');
+      var bottomHint = document.getElementById('bottomHint');
       var stage = document.querySelector('.stage');
       var memories = document.querySelector('.memories');
 
@@ -721,6 +755,7 @@
         var atEnd = step === STEPS - 1;
         hint.classList.toggle('is-hidden', !(progress <= 0.01) || atEnd);
         hintLabel.textContent = atEnd ? 'Our memories' : 'Scroll';
+        bottomHint.classList.toggle('is-visible', step >= STEPS - 2);
 
         if (step === current) return;
         current = step;
